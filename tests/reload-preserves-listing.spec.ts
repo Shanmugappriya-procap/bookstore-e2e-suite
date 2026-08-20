@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('a reload preserves the catalogue listing',async({page})=>{const c=new CataloguePage(page);await c.goto('/');const before=await c.titles();await page.reload();expect(await c.titles()).toEqual(before);});

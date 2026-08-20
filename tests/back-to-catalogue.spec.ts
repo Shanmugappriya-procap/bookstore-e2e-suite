@@ -1,0 +1,1 @@
+import{test}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('going back returns to the catalogue from a product',async({page})=>{const c=new CataloguePage(page);await c.goto('/');await page.locator('article.product_pod h3 a').first().click();await page.goBack();await c.expectLoaded();});

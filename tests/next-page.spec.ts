@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('the next link advances to page two',async({page})=>{const c=new CataloguePage(page);await c.goto('/');await c.nextLink.click();await expect(page).toHaveURL(/page-2\.html/);});

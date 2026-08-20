@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';test('an unknown product path returns a not-found response',async({page})=>{const r=await page.goto('/catalogue/not-a-real-book/index.html');expect(r?.status()).toBeGreaterThanOrEqual(400);});

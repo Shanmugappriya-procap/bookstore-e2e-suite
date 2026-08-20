@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('the catalogue exposes a stable product count on page one',async({page})=>{const c=new CataloguePage(page);await c.goto('/');expect(await c.products.count()).toBe(20);});

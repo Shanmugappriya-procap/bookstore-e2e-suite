@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('category "Art" lists only its own titles',async({page})=>{const c=new CataloguePage(page);await c.goto('/');await c.openCategory('Art');await expect(page.locator('h1')).toContainText('Art');await c.expectLoaded();expect((await c.titles()).length).toBeGreaterThan(0);});

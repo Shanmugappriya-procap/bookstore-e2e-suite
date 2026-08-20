@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';test('an unknown catalogue page returns a not-found response',async({page})=>{const r=await page.goto('/catalogue/page-9999.html');expect(r?.status()).toBeGreaterThanOrEqual(400);});

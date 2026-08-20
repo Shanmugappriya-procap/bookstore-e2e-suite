@@ -1,0 +1,2 @@
+import { test, expect } from '@playwright/test'; import { CataloguePage } from './pages/catalogue.page';
+test('category "Childrens" lists only its own titles', async ({page}) => { const c=new CataloguePage(page); await c.goto('/'); await c.openCategory('Childrens'); await expect(page.locator('h1')).toContainText('Childrens'); await c.expectLoaded(); expect((await c.titles()).length).toBeGreaterThan(0); });

@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('every product on page one carries a price',async({page})=>{const c=new CataloguePage(page);await c.goto('/');const p=await c.products.locator('.price_color').allTextContents();expect(p.every(x=>x.includes('£'))).toBe(true);});

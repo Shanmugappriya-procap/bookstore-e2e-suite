@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('page 4 of the catalogue loads its own products',async({page})=>{const c=new CataloguePage(page);await c.goto('/catalogue/page-4.html');await c.expectLoaded();expect((await c.titles()).length).toBeGreaterThan(0);await expect(page.locator('li.current')).toContainText('4');});

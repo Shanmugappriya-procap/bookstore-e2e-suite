@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('page two offers a previous link back',async({page})=>{const c=new CataloguePage(page);await c.goto('/catalogue/page-2.html');await page.locator('li.previous a').click();await expect(page).toHaveURL(/(index|page-1)\.html|\/$/);});

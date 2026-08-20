@@ -1,0 +1,1 @@
+import{test,expect}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('product titles on page one are unique',async({page})=>{const c=new CataloguePage(page);await c.goto('/');const t=await c.titles();expect(new Set(t).size).toBe(t.length);});

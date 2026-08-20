@@ -1,0 +1,1 @@
+import{test}from'@playwright/test';import{CataloguePage}from'./pages/catalogue.page';test('the catalogue still renders at a narrow viewport',async({page})=>{await page.setViewportSize({width:380,height:720});const c=new CataloguePage(page);await c.goto('/');await c.expectLoaded();});

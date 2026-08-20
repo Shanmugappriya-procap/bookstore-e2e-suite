@@ -1,0 +1,2 @@
+import { test, expect } from '@playwright/test'; import { CataloguePage } from './pages/catalogue.page';
+test('category "Womens Fiction" keeps its heading after a reload', async ({page}) => { const c=new CataloguePage(page); await c.goto('/'); await c.openCategory('Womens Fiction'); const u=page.url(); await page.reload(); expect(page.url()).toBe(u); await expect(page.locator('h1')).toContainText('Womens Fiction'); });
